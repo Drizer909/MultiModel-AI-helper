@@ -1,7 +1,7 @@
 from prompt_templates import memory_prompt_template, pdf_chat_prompt
 from langchain.chains import LLMChain
 from langchain.chains.retrieval_qa.base import RetrievalQA
-from langchain_community.embeddings import HuggingFaceInstructEmbeddings
+from langchain_community.embeddings import OllamaEmbeddings
 from langchain.memory import ConversationBufferWindowMemory
 from langchain.prompts import PromptTemplate
 from langchain_community.llms import CTransformers
@@ -22,7 +22,7 @@ def create_llm(model_path = config["ctransformers"]["model_path"]["large"], mode
     return llm
 
 def create_embeddings(embeddings_path = config["embeddings_path"]):
-    return HuggingFaceInstructEmbeddings(model_name=embeddings_path)
+    return OllamaEmbeddings(model=config["ollama_embedding_model"])
 
 def create_chat_memory(chat_history):
     return ConversationBufferWindowMemory(memory_key="history", chat_memory=chat_history, k=3)
@@ -68,8 +68,8 @@ class pdfChatChain:
 
     def __init__(self):
         vector_db = load_vectordb(create_embeddings())
-        llm = create_llm()
-        #llm = load_ollama_model()
+        #llm = create_llm()
+        llm = load_ollama_model()
         prompt = create_prompt_from_template(pdf_chat_prompt)
         self.llm_chain = create_pdf_chat_runnable(llm, vector_db, prompt)
 
@@ -80,8 +80,8 @@ class pdfChatChain:
 class chatChain:
 
     def __init__(self):
-        llm = create_llm()
-        #llm = load_ollama_model()
+        #llm = create_llm()
+        llm = load_ollama_model()
         chat_prompt = create_prompt_from_template(memory_prompt_template)
         self.llm_chain = create_llm_chain(llm, chat_prompt)
 

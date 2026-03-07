@@ -11,6 +11,10 @@ ctransformers:
     'gpu_layers' : 0 # 32 to put all mistral layers on GPU, might differ for other models
     'threads' : -1
 
+ollama_model: "mistral"
+ollama_vision_model: "llama3.2-vision"
+ollama_embedding_model: "mistral"
+
 chat_config:
   chat_memory_length: 2
   number_of_retrieved_documents: 3
